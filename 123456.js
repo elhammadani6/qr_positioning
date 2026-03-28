@@ -21,12 +21,10 @@ function startScanner() {
         function (text) {
             const data = JSON.parse(text);
 
-            // اگر QR شامل مختصات نقشه بود
             if (data.top && data.left) {
                 showMarkerAt(data.top, data.left);
             }
 
-            // اگر QR شامل اطلاعات inventory بود
             if (data.name) {
                 showInventory(data);
             }
