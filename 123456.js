@@ -19,8 +19,18 @@ function startScanner() {
         { facingMode: "environment" },
         {},
         function (text) {
-            const place = JSON.parse(text);
-            showMarkerAt(place.top, place.left);
+            const data = JSON.parse(text);
+
+            // اگر QR شامل مختصات نقشه بود
+            if (data.top && data.left) {
+                showMarkerAt(data.top, data.left);
+            }
+
+            // اگر QR شامل اطلاعات inventory بود
+            if (data.name) {
+                showInventory(data);
+            }
+
             toggleScanner();
         }
     ).catch(function (err) {
@@ -35,4 +45,10 @@ function stopScanner() {
 function showMarkerAt(top, left) {
     marker.style.top = top;
     marker.style.left = left;
+}
+
+function showInventory(data) {
+    document.getElementById("itemName").innerText = "Name: " + data.name;
+    document.getElementById("itemStore").innerText = "In store: " + (data.in_store ? "Yes" : "No");
+    document.getElementById("itemPrice").innerText = "Price: " + data.price + " €";
 }

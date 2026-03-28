@@ -40,3 +40,18 @@ h1 {
     width: 100%;
 }
 
+#btn {
+    background-color: var(--main-color);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+#btn:hover {
+    background-color: #f8305f;
+    cursor: pointer;
+    transform: scale(1.05);
+}
